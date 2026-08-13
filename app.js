@@ -2,7 +2,7 @@ import { Hero } from "./components/Hero/Hero.js";
 import { Nav } from "./components/Nav/Nav.js";
 import { Gallery } from "./components/Gallery/Gallery.js";
 import { Aside } from "./components/Aside/Aside.js";
-import { API_KEY } from "./config.js";
+// import { API_KEY } from "./config.js";
 import { ErrorMsg } from "./components/errorMsg/ErrorMsg.js";
 
 const $main = document.querySelector("main");
@@ -26,7 +26,7 @@ const getData = async (date) => {
     date = null;
   }
   const params = new URLSearchParams();
-  params.append("api_key", API_KEY);
+  // params.append("api_key", API_KEY);
   params.append("thumbs", true);
   if (date !== null) {
     params.append("date", date);
@@ -110,7 +110,7 @@ const getDataGallery = async (date) => {
   const startDate = addDays(date, -3);
   const endDate = addDays(date, -1);
   const params = new URLSearchParams();
-  params.append("api_key", API_KEY);
+  // params.append("api_key", API_KEY);
   params.append("start_date", startDate);
   params.append("end_date", endDate);
   params.append("thumbs", true);
