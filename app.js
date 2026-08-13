@@ -8,7 +8,7 @@ import { ErrorMsg } from "./components/errorMsg/ErrorMsg.js";
 const $main = document.querySelector("main");
 let myDate = new Date().toISOString().split("T")[0];
 const slides = [];
-const urlNasa = "https://tu-servicio.up.railway.app/planetary/apod?";
+const urlNasa = "https://uday-backend-production.up.railway.app/apod?";
 const STORAGE_KEY = "days-saved";
 const STORAGE_KEY2 = "gallery_saved";
 
