@@ -8,7 +8,7 @@ import { ErrorMsg } from "./components/errorMsg/ErrorMsg.js";
 const $main = document.querySelector("main");
 let myDate = new Date().toISOString().split("T")[0];
 const slides = [];
-const urlNasa = "https://api.nasa.gov/planetary/apod?";
+const urlNasa = "https://tu-servicio.up.railway.app/planetary/apod?";
 const STORAGE_KEY = "days-saved";
 const STORAGE_KEY2 = "gallery_saved";
 
@@ -191,13 +191,16 @@ const appendEvent = () => {
   $dateInput.value = dataf.date;
 
   if (!("command" in HTMLButtonElement.prototype)) {
-    $showAside.addEventListener("click", () => $asideElement.showModal());
+    $showAside.addEventListener("click", () => {
+      $asideElement.showModal();
+      console.log("Mostrar Modal");
+    });
     $closeAside.addEventListener("click", () => $asideElement.close());
   }
 
   if (!("closedby" in HTMLDialogElement.prototype)) {
     $asideElement.addEventListener("click", (e) => {
-      console.log(e.target);
+      console.log("Cerrar Modal");
       if (e.target === $asideElement) $asideElement.close();
     });
   }
