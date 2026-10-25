@@ -31,7 +31,7 @@ const getData = async (date) => {
   const validDate = checkDate(date) ? date : null;
   const saved = getSavedDays();
 
-  const itemIsSaved = saved.find((item) => item.date === String(validDate));
+  const itemIsSaved = saved.find((item) => item.date === validDate);
   if (itemIsSaved) return itemIsSaved;
 
   const params = new URLSearchParams();
@@ -55,7 +55,7 @@ const getData = async (date) => {
 
     localStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify([...saved.slice(-5)]),
+      JSON.stringify([...saved,result].slice(-5)),
     );
     return result;
   } catch (e) {
