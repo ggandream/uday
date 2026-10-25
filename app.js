@@ -52,11 +52,9 @@ const getData = async (date) => {
     }
 
     const result = await response.json();
+    const updated = [...saved.filter((i) => i.date !== result.date), result,].slice(-5);
+    localStorage.setItem(STORAGE_KEY,  JSON.stringify(updated));
 
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify([...saved,result].slice(-5)),
-    );
     return result;
   } catch (e) {
     const errorMsg = ErrorMsg({ children: e.name + ": " + e.message });
