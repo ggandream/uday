@@ -209,6 +209,8 @@ const appendEvent = () => {
 const renderHero = (data1) => {
   $main.innerHTML = "";
 
+  document.title = `UDay - ${data1.title}`;
+
   slides.length = 0;
   const hero = Hero({
     title: data1.title,
