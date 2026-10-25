@@ -12,6 +12,13 @@ const urlNasa = "https://uday-backend-production.up.railway.app/apod?";
 const STORAGE_KEY = "days-saved";
 const STORAGE_KEY2 = "gallery_saved";
 
+const ERROR_MESSAGES = {
+  401: "401 - The server rejected your request due to missing or invalid authentication.",
+  403: "403 - The server understood your request but denied access.",
+  404: "404 - The server can't find the requested resourse.",
+  500: "500 - The server hit an unexpected problem. Try later!",
+  503: "503 - The server is busy, down for maintenance, or overloaded.",
+};
 const getSavedDays = () => {
   return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
 };
@@ -21,74 +28,41 @@ const getSavedGalleryDays = () => {
 };
 
 const getData = async (date) => {
-  let result = "";
-  if (!checkDate(date)) {
-    date = null;
-  }
+  const validDate = checkDate(date) ? date : null;
+  const saved = getSavedDays();
+
+  const itemIsSaved = saved.find((item) => item.date === String(validDate));
+  if (itemIsSaved) return itemIsSaved;
+
   const params = new URLSearchParams();
   // params.append("api_key", API_KEY);
   params.append("thumbs", true);
-  if (date !== null) {
-    params.append("date", date);
+  if (validDate) {
+    params.append("date", validDate);
   }
 
-  const saved = getSavedDays();
-  const itemIsSaved = saved.find((item) => item.date === String(date));
-
-  let arraySaved = [];
-  let response = "";
   try {
-    if (!itemIsSaved) {
-      $main.innerHTML = `<div class="loader" role="status"></div>`;
-      response = await fetch(urlNasa + params);
-
-      if (!response.ok) {
-        throw new Error(`Response status: ${response.status}`);
-      }
-
-      result = await response.json();
-      arraySaved = [...saved, result];
-    } else {
-      arraySaved = [...saved];
-      result = itemIsSaved;
-    }
+    $main.innerHTML = `<div class="loader" role="status"></div>`;
+    const response = await fetch(urlNasa + params);
 
     if (!response.ok) {
-      switch (response.status) {
-        case 404:
-          throw new Error(
-            "404 - The server can’t find the requested resource.",
-          );
-        case 401:
-          throw new Error(
-            "401 - The server rejected your request due to missing or invalid authentication. ",
-          );
-        case 403:
-          throw new Error(
-            "403 - The server understood your request but denied access.",
-          );
-        case 500:
-          throw new Error(
-            "500 - Generic error. The server hit an unexpected problem that prevented it from completing the request. Try later!",
-          );
-        case 503:
-          throw new Error(
-            "503 - The server is busy, down for maintenance, or overloaded with too many visitors",
-          );
-      }
+      throw new Error(
+        ERROR_MESSAGES[response.status] ?? `HTTP ${response.status}`,
+      );
     }
+
+    const result = await response.json();
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify([...saved.slice(-5)]),
+    );
+    return result;
   } catch (e) {
     const errorMsg = ErrorMsg({ children: e.name + ": " + e.message });
     $main.innerHTML = errorMsg;
+    return null;
   }
-
-  if (arraySaved.length > 5) {
-    arraySaved = [...arraySaved.slice(-5)];
-  }
-
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(arraySaved));
-
-  return result;
 };
 
 function checkDate(date) {
