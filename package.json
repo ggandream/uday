@@ -1,5 +1,5 @@
 {
-  "name": "apod-picoftheday",
+  "name": "uday",
   "version": "1.0.0",
   "description": "",
   "main": "app.js",
@@ -12,16 +12,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ggandream/apod-picoftheday.git"
+    "url": "git+https://github.com/ggandream/uday.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "bugs": {
-    "url": "https://github.com/ggandream/apod-picoftheday/issues"
+    "url": "https://github.com/ggandream/uday/issues"
   },
-  "homepage": "https://github.com/ggandream/apod-picoftheday#readme",
+  "homepage": "https://ggandream.github.io/uday/",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
@@ -30,6 +30,6 @@
     "globals": "^17.7.0",
     "postman-cli": "^1.97.2",
     "postman-playwright": "^1.1.2",
-    "serve": "..."
+    "serve": "^14.2.8"
   }
 }
