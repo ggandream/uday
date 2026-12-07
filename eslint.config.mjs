@@ -9,4 +9,8 @@ export default defineConfig([
     extends: ["js/recommended"],
     languageOptions: { globals: globals.browser },
   },
+  {
+    files: ["tests/**/*.js", "playwright.config.js"],
+    languageOptions: { globals: globals.node },
+  },
 ]);

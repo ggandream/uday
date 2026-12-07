@@ -5,7 +5,10 @@
   "main": "app.js",
   "scripts": {
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "lint:fix": "eslint . --fix",
+    "start": "serve . -l 3000",
+    "test:e2e": "playwright test",
+    "test:postman": "postman app test"
   },
   "repository": {
     "type": "git",
@@ -14,14 +17,19 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/ggandream/apod-picoftheday/issues"
   },
   "homepage": "https://github.com/ggandream/apod-picoftheday#readme",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
     "eslint": "^10.7.0",
-    "globals": "^17.7.0"
+    "globals": "^17.7.0",
+    "postman-cli": "^1.97.2",
+    "postman-playwright": "^1.1.2",
+    "serve": "..."
   }
 }
