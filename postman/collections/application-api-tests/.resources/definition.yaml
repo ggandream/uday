@@ -1,0 +1,3 @@
+$kind: collection
+name: Application API Tests
+description: Collection generated from captured network traffic, organised by host.

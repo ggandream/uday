@@ -1,0 +1,28 @@
+$kind: http-example
+name: 200 GET https://uday-backend-production.up.railway.app/apod?thumbs=true&date=2024-01-01
+request:
+  url: https://uday-backend-production.up.railway.app/apod
+  method: GET
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    access-control-allow-origin: http://localhost:3000
+    cache-control: public, max-age=31536000, immutable
+    content-encoding: gzip
+    content-type: application/json; charset=utf-8
+    date: Tue, 08 Dec 2026 02:23:46 GMT
+    server: railway-hikari
+    vary: accept-encoding
+    x-cache: hit
+    x-cache-source: memory
+    x-hikari-trace: yul1.dxc5
+    x-railway-edge: yul1
+    x-railway-request-id: g1E4BeBgSLGZIWYsqmzx2A
+  body:
+    type: text
+    content: ""
+order: 1000
